@@ -1,0 +1,74 @@
+#!/bin/zsh
+set -eu
+
+zmodload zsh/datetime 2>/dev/null || true
+if [[ -z "${VLLM_LMSTUDIO_LAUNCH_EPOCH:-}" && -n "${EPOCHREALTIME:-}" ]]; then
+  export VLLM_LMSTUDIO_LAUNCH_EPOCH="$EPOCHREALTIME"
+fi
+
+script_dir="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+ext_root="$(cd "$script_dir/.." && pwd)"
+python_bin="${VLLM_METAL_PYTHON:-}"
+if [[ -z "$python_bin" ]]; then
+  for candidate in \
+    "/opt/homebrew/opt/vllm-metal/libexec/bin/python3" \
+    "/usr/local/opt/vllm-metal/libexec/bin/python3" \
+    "/opt/homebrew/Cellar/vllm-metal/0.34.0/libexec/bin/python3.12"; do
+    if [[ -x "$candidate" ]]; then
+      python_bin="$candidate"
+      break
+    fi
+  done
+fi
+
+if [[ -z "$python_bin" || ! -x "$python_bin" ]]; then
+  echo "LMSTUDIO_STARTUP_ERROR:{\"schemaVersion\":1,\"code\":\"model_load_failed\",\"message\":\"vLLM-Metal Python executable not found. Install via: brew install vllm-metal\"}" >&2
+  exit 1
+fi
+
+export PYTHONPATH="$ext_root/python${PYTHONPATH:+:$PYTHONPATH}"
+
+# LM Studio invokes the omlx-server executable as a Python interpreter, e.g.:
+#   <executable> -u -m omlx_engine serve [args...]
+#   <executable> -m omlx_engine serve [args...]
+# Consume leading Python interpreter flags and the `-m omlx_engine` prefix
+# without dropping any server arguments that follow.
+args=("$@")
+idx=1
+found_omlx_prefix=0
+prefix_has_unbuffered=0
+
+while (( idx <= ${#args[@]} )); do
+  cur="${args[$idx]}"
+  if [[ "$cur" == "-m" ]]; then
+    next_idx=$((idx + 1))
+    if (( next_idx <= ${#args[@]} )) && [[ "${args[$next_idx]}" == "omlx_engine" ]]; then
+      idx=$((next_idx + 1))
+      found_omlx_prefix=1
+      break
+    fi
+    break
+  elif [[ "$cur" == "-momlx_engine" ]]; then
+    idx=$((idx + 1))
+    found_omlx_prefix=1
+    break
+  elif [[ "$cur" == -[BuEsSOIqvP]* && "$cur" != "--" ]]; then
+    if [[ "$cur" == *u* ]]; then
+      prefix_has_unbuffered=1
+    fi
+    idx=$((idx + 1))
+  else
+    break
+  fi
+done
+
+if (( found_omlx_prefix == 1 )); then
+  if (( prefix_has_unbuffered == 1 )); then
+    export PYTHONUNBUFFERED=1
+  fi
+  forwarded=("${args[@]:$((idx - 1))}")
+else
+  forwarded=("${args[@]}")
+fi
+
+exec "$python_bin" -m vllm_lmstudio_adapter "${forwarded[@]}"

@@ -1,0 +1,13 @@
+# Local backups & Python bytecode
+backups/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.DS_Store
+
+# Raw intermediate benchmark trials (curated verification JSONs are tracked)
+benchmark_results/01_*.json
+benchmark_results/02_*.json
+benchmark_results/ablation_*.json
+benchmark_results/p0_optimized_*.json

@@ -1,0 +1,37 @@
+{
+  "context_allocation": "dynamic",
+  "cpu": {
+    "architecture": "ARM64",
+    "instruction_set_extensions": [
+      "AdvSIMD"
+    ]
+  },
+  "domains": [
+    "llm"
+  ],
+  "engine": "omlx",
+  "engine_protocol_server": {
+    "runtime_kind": "omlx-server",
+    "executable_relative_path": "bin/vllm-metal-lmstudio"
+  },
+  "extension_type": "engine",
+  "gpu": {
+    "make": "Apple",
+    "framework": "Metal"
+  },
+  "manifest_version": "4",
+  "minimum_macosx_version": "15.0.0",
+  "name": "vllm-metal-mac-arm64-apple-metal-advsimd",
+  "platform": "mac",
+  "supported_model_formats": [
+    "safetensors"
+  ],
+  "target_libraries": [
+    {
+      "name": "liblmstudio_bindings.node",
+      "type": "liblmstudio",
+      "version": "0.2.26"
+    }
+  ],
+  "version": "0.34.0"
+}

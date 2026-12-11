@@ -1,0 +1,1 @@
+[["en",{"langKey":"en","displayName":"vLLM-Metal","description":"vLLM-Metal inference engine for Apple Silicon (Homebrew 0.34.0)","releaseNotes":[{"version":"0.34.0","releaseNotes":"- Compatibility adapter for Homebrew vLLM-Metal 0.34.0 on Apple Silicon Metal\n- Translates LM Studio omlx-server protocol and CLI parameters to vLLM\n"}]}]]

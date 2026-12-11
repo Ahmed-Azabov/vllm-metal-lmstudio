@@ -1,0 +1,298 @@
+{
+  "mode": "lms",
+  "profile": "original",
+  "name": "baseline_clean",
+  "model_key": "lfm2.5-24b-a2b-mlx",
+  "admitted_identifier": "lfm2.5-24b-a2b-mlx",
+  "api_port": 1234,
+  "context_length": 8192,
+  "max_concurrent": 4,
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "host_load_and_admission_s": 22.77,
+  "startup_timing_ms": {
+    "total": 22313.0,
+    "launcher_execution": 49.3,
+    "python_imports_and_deps": 7548.2,
+    "model_and_tokenizer_config": 80.4,
+    "engine_core_creation": 6990.0,
+    "metal_worker_init": 233.1,
+    "model_weights_loading": 2312.8,
+    "kv_cache_profiling": 278.1,
+    "compilation_and_warmup": 2613.5,
+    "api_server_init": 1301.4,
+    "http_readiness": 819.7,
+    "lm_studio_admission": 86.6
+  },
+  "missing_startup_stages": [],
+  "startup_timing_line": "[2026-12-11 02:16:30][DEBUG][vllm-metal-lmstudio] Startup timing (ms): total=22313.0 launcher_execution=49.3 python_imports_and_deps=7548.2 model_and_tokenizer_config=80.4 engine_core_creation=6990.0 metal_worker_init=233.1 model_weights_loading=2312.8 kv_cache_profiling=278.1 compilation_and_warmup=2613.5 api_server_init=1301.4 http_readiness=819.7 lm_studio_admission=86.6 missing=none",
+  "effective_vllm_config": "[2026-12-11 02:16:16][DEBUG][vllm-metal-lmstudio] Effective vLLM config: max_model_len=8192 (source=base_path:model_settings.json), max_num_seqs=4, max_num_batched_tokens=None, reasoning_parser=deepseek_r1, tool_call_parser=lfm2, memory_guard=None",
+  "env_verification": {
+    "effective_config_observed": true
+  },
+  "log_file": "~/.lmstudio/server-logs/2026-12/2026-12-11.1.log",
+  "system_telemetry": {
+    "before": {
+      "memory_pressure": {
+        "free_percent": 78,
+        "level": null,
+        "raw": "The system has 25769803776 (1572864 pages with a page size of 16384).\nSystem-wide memory free percentage: 78%"
+      },
+      "swap": {
+        "raw": "vm.swapusage: total = 3072.00M  used = 1704.88M  free = 1367.12M  (encrypted)",
+        "total_mb": 3072.0,
+        "used_mb": 1704.88,
+        "free_mb": 1367.12
+      },
+      "vm_stat": {
+        "pageouts": 9155,
+        "swapins": 1846821,
+        "swapouts": 3389111
+      },
+      "thermal": {
+        "cpu_speed_limit": null,
+        "cpu_scheduler_limit": null,
+        "thermal_warning": false,
+        "raw": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    "after": {
+      "memory_pressure": {
+        "free_percent": 16,
+        "level": null,
+        "raw": "The system has 25769803776 (1572864 pages with a page size of 16384).\nSystem-wide memory free percentage: 16%"
+      },
+      "swap": {
+        "raw": "vm.swapusage: total = 3072.00M  used = 1696.88M  free = 1375.12M  (encrypted)",
+        "total_mb": 3072.0,
+        "used_mb": 1696.88,
+        "free_mb": 1375.12
+      },
+      "vm_stat": {
+        "pageouts": 9155,
+        "swapins": 1846934,
+        "swapouts": 3389111
+      },
+      "thermal": {
+        "cpu_speed_limit": null,
+        "cpu_scheduler_limit": null,
+        "thermal_warning": false,
+        "raw": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    "pageouts_delta": 0,
+    "thermal_warning": false
+  },
+  "throughput": {
+    "sequential": {
+      "profile": "original",
+      "concurrency": 1,
+      "total_requests": 4,
+      "max_tokens": 512,
+      "temperature": 0.0,
+      "wall_s": 31.76,
+      "total_completion_tokens": 2048,
+      "aggregate_tok_s": 64.49,
+      "requests": [
+        {
+          "request_index": 0,
+          "elapsed_s": 8.807,
+          "prompt_tokens": 24,
+          "completion_tokens": 512,
+          "tok_s": 58.14
+        },
+        {
+          "request_index": 1,
+          "elapsed_s": 8.526,
+          "prompt_tokens": 28,
+          "completion_tokens": 512,
+          "tok_s": 60.05
+        },
+        {
+          "request_index": 2,
+          "elapsed_s": 7.286,
+          "prompt_tokens": 26,
+          "completion_tokens": 512,
+          "tok_s": 70.28
+        },
+        {
+          "request_index": 3,
+          "elapsed_s": 7.131,
+          "prompt_tokens": 26,
+          "completion_tokens": 512,
+          "tok_s": 71.8
+        }
+      ]
+    },
+    "parallel_2": {
+      "profile": "original",
+      "concurrency": 2,
+      "total_requests": 4,
+      "max_tokens": 512,
+      "temperature": 0.0,
+      "wall_s": 20.74,
+      "total_completion_tokens": 2048,
+      "aggregate_tok_s": 98.76,
+      "requests": [
+        {
+          "request_index": 0,
+          "elapsed_s": 10.401,
+          "prompt_tokens": 24,
+          "completion_tokens": 512,
+          "tok_s": 49.23
+        },
+        {
+          "request_index": 1,
+          "elapsed_s": 10.401,
+          "prompt_tokens": 28,
+          "completion_tokens": 512,
+          "tok_s": 49.22
+        },
+        {
+          "request_index": 2,
+          "elapsed_s": 10.335,
+          "prompt_tokens": 26,
+          "completion_tokens": 512,
+          "tok_s": 49.54
+        },
+        {
+          "request_index": 3,
+          "elapsed_s": 10.336,
+          "prompt_tokens": 26,
+          "completion_tokens": 512,
+          "tok_s": 49.54
+        }
+      ]
+    },
+    "parallel_4": {
+      "profile": "original",
+      "concurrency": 4,
+      "total_requests": 4,
+      "max_tokens": 512,
+      "temperature": 0.0,
+      "wall_s": 16.79,
+      "total_completion_tokens": 2048,
+      "aggregate_tok_s": 121.96,
+      "requests": [
+        {
+          "request_index": 0,
+          "elapsed_s": 16.79,
+          "prompt_tokens": 24,
+          "completion_tokens": 512,
+          "tok_s": 30.49
+        },
+        {
+          "request_index": 1,
+          "elapsed_s": 16.79,
+          "prompt_tokens": 28,
+          "completion_tokens": 512,
+          "tok_s": 30.49
+        },
+        {
+          "request_index": 2,
+          "elapsed_s": 16.791,
+          "prompt_tokens": 26,
+          "completion_tokens": 512,
+          "tok_s": 30.49
+        },
+        {
+          "request_index": 3,
+          "elapsed_s": 16.79,
+          "prompt_tokens": 26,
+          "completion_tokens": 512,
+          "tok_s": 30.49
+        }
+      ]
+    }
+  },
+  "phase_c": {
+    "non_stream": {
+      "reasoning_separated": false,
+      "token_accounting_present": true,
+      "prompt_tokens": 27,
+      "completion_tokens": 256,
+      "elapsed_s": 3.957
+    },
+    "stream": {
+      "reasoning_separated": false,
+      "usage_present": true,
+      "ttft_s": 0.123,
+      "elapsed_s": 4.069
+    },
+    "structured_json_object": {
+      "ok": false,
+      "status_code": 400,
+      "finish_reason": null,
+      "content": null,
+      "reasoning_content": null,
+      "usage": null,
+      "validation_error": "HTTP 400: {'error': \"'response_format.type' must be 'json_schema' or 'text'\"}",
+      "request": {
+        "model": "lfm2.5-24b-a2b-mlx",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return valid JSON with keys \"city\" and \"country\" for Cairo, Egypt."
+          }
+        ],
+        "response_format": {
+          "type": "json_object"
+        },
+        "max_tokens": 256,
+        "temperature": 0.0
+      }
+    },
+    "structured_json_schema": {
+      "ok": false,
+      "status_code": 200,
+      "finish_reason": "length",
+      "content": "",
+      "reasoning_content": "We need to return valid JSON with keys \"city\" and \"country\" for Cairo, Egypt. So the JSON should be something like:\n\n{\n  \"city\": \"Cairo\",\n  \"country\": \"Egypt\"\n}\n\nThe user says \"Return valid JSON with keys \"city\" and \"country\" for Cairo, Egypt.\" So we need to output JSON. The JSON must be valid. The keys are \"city\" and \"country\". The values: city is Cairo, country is Egypt.\n\nWe need to ensure it's valid JSON. Probably just a simple object.\n\nThus:\n\n{\n  \"city\": \"Cairo\",\n  \"country\": \"Egypt\"\n}\n\nWe need to output only that JSON. The user didn't ask for any extra text. So we should output just the JSON.\n\nPotential issues: The user said \"Return valid JSON with keys \"city\" and \"country\" for Cairo, Egypt.\" So we need to map Cairo to Egypt. That's straightforward.\n\nThus final answer: JSON object.\n\nWe must ensure no trailing commas, proper quotes, etc.\n\nThus:\n\n{\n  \"city\": \"Cairo\",\n  \"country\": \"Egypt\"\n}\n\nWe can also output it in a single line: {\"city\": \"Cairo\",",
+      "usage": {
+        "prompt_tokens": 27,
+        "completion_tokens": 256,
+        "total_tokens": 283,
+        "completion_tokens_details": {
+          "reasoning_tokens": 255
+        }
+      },
+      "validation_error": "Empty or null content (finish_reason=length)",
+      "request": {
+        "model": "lfm2.5-24b-a2b-mlx",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return valid JSON with keys \"city\" and \"country\" for Cairo, Egypt."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "cairo_info",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                },
+                "country": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city",
+                "country"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "max_tokens": 256,
+        "temperature": 0.0
+      }
+    },
+    "structured_json_ok": false,
+    "tool_calls_ok": true
+  }
+}

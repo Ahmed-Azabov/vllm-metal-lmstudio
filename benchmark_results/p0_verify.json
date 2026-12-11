@@ -1,0 +1,425 @@
+{
+  "mode": "lms",
+  "profile": "original",
+  "name": "p0_verify",
+  "model_key": "lfm2.5-24b-a2b-mlx",
+  "admitted_identifier": "lfm2.5-24b-a2b-mlx",
+  "api_port": 1234,
+  "context_length": 8192,
+  "max_concurrent": 4,
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "host_load_and_admission_s": 21.29,
+  "startup_timing_ms": {
+    "total": 20498.7,
+    "launcher_execution": 67.6,
+    "python_imports_and_deps": 5730.6,
+    "model_and_tokenizer_config": 74.0,
+    "engine_core_creation": 6692.7,
+    "metal_worker_init": 222.6,
+    "model_weights_loading": 2297.0,
+    "kv_cache_profiling": 295.6,
+    "compilation_and_warmup": 2667.0,
+    "api_server_init": 1432.2,
+    "http_readiness": 834.1,
+    "lm_studio_admission": 185.2
+  },
+  "missing_startup_stages": [],
+  "startup_timing_line": "[2026-12-11 02:48:15][DEBUG][vllm-metal-lmstudio] Startup timing (ms): total=20498.7 launcher_execution=67.6 python_imports_and_deps=5730.6 model_and_tokenizer_config=74.0 engine_core_creation=6692.7 metal_worker_init=222.6 model_weights_loading=2297.0 kv_cache_profiling=295.6 compilation_and_warmup=2667.0 api_server_init=1432.2 http_readiness=834.1 lm_studio_admission=185.2 missing=none",
+  "effective_vllm_config": "[2026-12-11 02:48:00][DEBUG][vllm-metal-lmstudio] Effective vLLM config: max_model_len=8192 (source=base_path:model_settings.json), max_num_seqs=4, max_num_batched_tokens=None, reasoning_parser=deepseek_r1, tool_call_parser=lfm2, memory_guard=None",
+  "env_verification": {
+    "effective_config_observed": true
+  },
+  "log_file": "~/.lmstudio/server-logs/2026-12/2026-12-11.1.log",
+  "system_telemetry": {
+    "before": {
+      "memory_pressure": {
+        "free_percent": 77,
+        "level": null,
+        "raw": "The system has 25769803776 (1572864 pages with a page size of 16384).\nSystem-wide memory free percentage: 77%"
+      },
+      "swap": {
+        "raw": "vm.swapusage: total = 3072.00M  used = 1624.81M  free = 1447.19M  (encrypted)",
+        "total_mb": 3072.0,
+        "used_mb": 1624.81,
+        "free_mb": 1447.19
+      },
+      "vm_stat": {
+        "pageouts": 9246,
+        "swapins": 1850995,
+        "swapouts": 3389111
+      },
+      "thermal": {
+        "cpu_speed_limit": null,
+        "cpu_scheduler_limit": null,
+        "thermal_warning": false,
+        "raw": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    "after": {
+      "memory_pressure": {
+        "free_percent": 15,
+        "level": null,
+        "raw": "The system has 25769803776 (1572864 pages with a page size of 16384).\nSystem-wide memory free percentage: 15%"
+      },
+      "swap": {
+        "raw": "vm.swapusage: total = 3072.00M  used = 1624.81M  free = 1447.19M  (encrypted)",
+        "total_mb": 3072.0,
+        "used_mb": 1624.81,
+        "free_mb": 1447.19
+      },
+      "vm_stat": {
+        "pageouts": 9255,
+        "swapins": 1851253,
+        "swapouts": 3389111
+      },
+      "thermal": {
+        "cpu_speed_limit": null,
+        "cpu_scheduler_limit": null,
+        "thermal_warning": false,
+        "raw": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    "pageouts_delta": 9,
+    "thermal_warning": false
+  },
+  "throughput": {
+    "sequential": {
+      "profile": "original",
+      "concurrency": 1,
+      "total_requests": 4,
+      "max_tokens": 512,
+      "temperature": 0.0,
+      "wall_s": 29.57,
+      "total_completion_tokens": 2048,
+      "aggregate_tok_s": 69.26,
+      "requests": [
+        {
+          "request_index": 0,
+          "elapsed_s": 7.535,
+          "prompt_tokens": 24,
+          "completion_tokens": 512,
+          "tok_s": 67.95
+        },
+        {
+          "request_index": 1,
+          "elapsed_s": 7.478,
+          "prompt_tokens": 28,
+          "completion_tokens": 512,
+          "tok_s": 68.47
+        },
+        {
+          "request_index": 2,
+          "elapsed_s": 7.364,
+          "prompt_tokens": 26,
+          "completion_tokens": 512,
+          "tok_s": 69.52
+        },
+        {
+          "request_index": 3,
+          "elapsed_s": 7.182,
+          "prompt_tokens": 26,
+          "completion_tokens": 512,
+          "tok_s": 71.29
+        }
+      ]
+    },
+    "parallel_2": {
+      "profile": "original",
+      "concurrency": 2,
+      "total_requests": 4,
+      "max_tokens": 512,
+      "temperature": 0.0,
+      "wall_s": 20.91,
+      "total_completion_tokens": 2048,
+      "aggregate_tok_s": 97.96,
+      "requests": [
+        {
+          "request_index": 0,
+          "elapsed_s": 10.464,
+          "prompt_tokens": 24,
+          "completion_tokens": 512,
+          "tok_s": 48.93
+        },
+        {
+          "request_index": 1,
+          "elapsed_s": 10.464,
+          "prompt_tokens": 28,
+          "completion_tokens": 512,
+          "tok_s": 48.93
+        },
+        {
+          "request_index": 2,
+          "elapsed_s": 10.442,
+          "prompt_tokens": 26,
+          "completion_tokens": 512,
+          "tok_s": 49.03
+        },
+        {
+          "request_index": 3,
+          "elapsed_s": 10.442,
+          "prompt_tokens": 26,
+          "completion_tokens": 512,
+          "tok_s": 49.03
+        }
+      ]
+    },
+    "parallel_4": {
+      "profile": "original",
+      "concurrency": 4,
+      "total_requests": 4,
+      "max_tokens": 512,
+      "temperature": 0.0,
+      "wall_s": 16.85,
+      "total_completion_tokens": 2048,
+      "aggregate_tok_s": 121.53,
+      "requests": [
+        {
+          "request_index": 0,
+          "elapsed_s": 16.85,
+          "prompt_tokens": 24,
+          "completion_tokens": 512,
+          "tok_s": 30.39
+        },
+        {
+          "request_index": 1,
+          "elapsed_s": 16.851,
+          "prompt_tokens": 28,
+          "completion_tokens": 512,
+          "tok_s": 30.38
+        },
+        {
+          "request_index": 2,
+          "elapsed_s": 16.85,
+          "prompt_tokens": 26,
+          "completion_tokens": 512,
+          "tok_s": 30.39
+        },
+        {
+          "request_index": 3,
+          "elapsed_s": 16.849,
+          "prompt_tokens": 26,
+          "completion_tokens": 512,
+          "tok_s": 30.39
+        }
+      ]
+    }
+  },
+  "phase_c": {
+    "non_stream": {
+      "reasoning_separated": false,
+      "token_accounting_present": true,
+      "prompt_tokens": 27,
+      "completion_tokens": 256,
+      "elapsed_s": 3.926
+    },
+    "stream": {
+      "reasoning_separated": false,
+      "usage_present": true,
+      "ttft_s": 0.133,
+      "elapsed_s": 3.939
+    },
+    "structured_json_object": {
+      "ok": false,
+      "classification": "known_host_limitation",
+      "max_tokens": 256,
+      "status_code": 400,
+      "finish_reason": null,
+      "content": null,
+      "reasoning_content": null,
+      "parsed": null,
+      "usage": null,
+      "validation_error": "Known LM Studio host limitation (HTTP 400): {'error': \"'response_format.type' must be 'json_schema' or 'text'\"}",
+      "request": {
+        "model": "lfm2.5-24b-a2b-mlx",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return valid JSON with keys \"city\" and \"country\" for Cairo, Egypt."
+          }
+        ],
+        "response_format": {
+          "type": "json_object"
+        },
+        "max_tokens": 256,
+        "temperature": 0.0
+      }
+    },
+    "structured_json_schema": {
+      "ok": true,
+      "classification": "ok",
+      "max_tokens": 1024,
+      "status_code": 200,
+      "finish_reason": "stop",
+      "content": "{\n  \"city\": \"Cairo\",\n  \"country\": \"Egypt\"\n}",
+      "reasoning_content": "We need to return valid JSON with keys \"city\" and \"country\" for Cairo, Egypt. So the JSON should be something like:\n\n{\n  \"city\": \"Cairo\",\n  \"country\": \"Egypt\"\n}\n\nThe user says \"Return valid JSON with keys \"city\" and \"country\" for Cairo, Egypt.\" So we need to output JSON. The JSON must be valid. The keys are \"city\" and \"country\". The values: city is Cairo, country is Egypt.\n\nWe need to ensure it's valid JSON. Probably just a simple object.\n\nThus:\n\n{\n  \"city\": \"Cairo\",\n  \"country\": \"Egypt\"\n}\n\nWe need to output only that JSON. The user didn't ask for any extra text. So we should output just the JSON.\n\nPotential issues: The user said \"Return valid JSON with keys \"city\" and \"country\" for Cairo, Egypt.\" So we need to map Cairo to Egypt. That's straightforward.\n\nThus final answer: JSON object.\n\nWe must ensure no trailing commas, proper quotes, etc.\n\nThus:\n\n{\n  \"city\": \"Cairo\",\n  \"country\": \"Egypt\"\n}\n\nWe can also output it in a single line: {\"city\": \"Cairo\", \"country\": \"Egypt\"} but pretty printed is fine.\n\nWe'll output as a code block? The user didn't ask for code block. But it's okay to output JSON. Usually we can output plain JSON. But to be safe, we can output as plain text. However, the instruction says \"Return valid JSON\". So we can output the JSON string.\n\nThus final.",
+      "parsed": {
+        "city": "Cairo",
+        "country": "Egypt"
+      },
+      "usage": {
+        "prompt_tokens": 27,
+        "completion_tokens": 354,
+        "total_tokens": 381,
+        "completion_tokens_details": {
+          "reasoning_tokens": 334
+        }
+      },
+      "validation_error": null,
+      "request": {
+        "model": "lfm2.5-24b-a2b-mlx",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return valid JSON with keys \"city\" and \"country\" for Cairo, Egypt."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "cairo_info",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                },
+                "country": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city",
+                "country"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "max_tokens": 1024,
+        "temperature": 0.0
+      },
+      "budgets_tested": [
+        1024
+      ],
+      "attempts": [
+        {
+          "ok": true,
+          "classification": "ok",
+          "max_tokens": 1024,
+          "status_code": 200,
+          "finish_reason": "stop",
+          "content": "{\n  \"city\": \"Cairo\",\n  \"country\": \"Egypt\"\n}",
+          "reasoning_content": "We need to return valid JSON with keys \"city\" and \"country\" for Cairo, Egypt. So the JSON should be something like:\n\n{\n  \"city\": \"Cairo\",\n  \"country\": \"Egypt\"\n}\n\nThe user says \"Return valid JSON with keys \"city\" and \"country\" for Cairo, Egypt.\" So we need to output JSON. The JSON must be valid. The keys are \"city\" and \"country\". The values: city is Cairo, country is Egypt.\n\nWe need to ensure it's valid JSON. Probably just a simple object.\n\nThus:\n\n{\n  \"city\": \"Cairo\",\n  \"country\": \"Egypt\"\n}\n\nWe need to output only that JSON. The user didn't ask for any extra text. So we should output just the JSON.\n\nPotential issues: The user said \"Return valid JSON with keys \"city\" and \"country\" for Cairo, Egypt.\" So we need to map Cairo to Egypt. That's straightforward.\n\nThus final answer: JSON object.\n\nWe must ensure no trailing commas, proper quotes, etc.\n\nThus:\n\n{\n  \"city\": \"Cairo\",\n  \"country\": \"Egypt\"\n}\n\nWe can also output it in a single line: {\"city\": \"Cairo\", \"country\": \"Egypt\"} but pretty printed is fine.\n\nWe'll output as a code block? The user didn't ask for code block. But it's okay to output JSON. Usually we can output plain JSON. But to be safe, we can output as plain text. However, the instruction says \"Return valid JSON\". So we can output the JSON string.\n\nThus final.",
+          "parsed": {
+            "city": "Cairo",
+            "country": "Egypt"
+          },
+          "usage": {
+            "prompt_tokens": 27,
+            "completion_tokens": 354,
+            "total_tokens": 381,
+            "completion_tokens_details": {
+              "reasoning_tokens": 334
+            }
+          },
+          "validation_error": null,
+          "request": {
+            "model": "lfm2.5-24b-a2b-mlx",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Return valid JSON with keys \"city\" and \"country\" for Cairo, Egypt."
+              }
+            ],
+            "response_format": {
+              "type": "json_schema",
+              "json_schema": {
+                "name": "cairo_info",
+                "strict": true,
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    },
+                    "country": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city",
+                    "country"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "max_tokens": 1024,
+            "temperature": 0.0
+          }
+        }
+      ]
+    },
+    "reasoning_control_probe": {
+      "ok": true,
+      "classification": "ok",
+      "max_tokens": 1024,
+      "status_code": 200,
+      "finish_reason": "stop",
+      "content": "{\n  \"city\": \"Cairo\",\n  \"country\": \"Egypt\"\n}",
+      "reasoning_content": "We need to return valid JSON with keys \"city\" and \"country\" for Cairo, Egypt. So the JSON should be something like:\n\n{\n  \"city\": \"Cairo\",\n  \"country\": \"Egypt\"\n}\n\nThe user says \"Return valid JSON with keys \"city\" and \"country\" for Cairo, Egypt.\" So we need to output JSON. The JSON must be valid. The keys are \"city\" and \"country\". The values: city is Cairo, country is Egypt.\n\nWe need to ensure it's valid JSON. Probably just a simple object.\n\nThus:\n\n{\n  \"city\": \"Cairo\",\n  \"country\": \"Egypt\"\n}\n\nWe need to output only that JSON. The user didn't ask for any extra text. So we should output just the JSON.\n\nPotential issues: The user said \"Return valid JSON with keys \"city\" and \"country\" for Cairo, Egypt.\" So we need to map Cairo to Egypt. That's straightforward.\n\nThus final answer: JSON object.\n\nWe must ensure no trailing commas, proper quotes, etc.\n\nThus:\n\n{\n  \"city\": \"Cairo\",\n  \"country\": \"Egypt\"\n}\n\nWe can also output it in a single line: {\"city\": \"Cairo\", \"country\": \"Egypt\"} but pretty printed is fine.\n\nWe'll output as a code block? The user didn't ask for code block. But it's okay to output JSON. Usually we can output plain JSON. But to be safe, we can output as plain text. However, the instruction says \"Return valid JSON\". So we can output the JSON string.\n\nThus final.",
+      "parsed": {
+        "city": "Cairo",
+        "country": "Egypt"
+      },
+      "usage": {
+        "prompt_tokens": 27,
+        "completion_tokens": 354,
+        "total_tokens": 381,
+        "completion_tokens_details": {
+          "reasoning_tokens": 334
+        }
+      },
+      "validation_error": null,
+      "request": {
+        "model": "lfm2.5-24b-a2b-mlx",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return valid JSON with keys \"city\" and \"country\" for Cairo, Egypt."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "cairo_info",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                },
+                "country": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city",
+                "country"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "max_tokens": 1024,
+        "temperature": 0.0,
+        "reasoning_effort": "low"
+      }
+    },
+    "structured_json_ok": true,
+    "tool_calls_ok": true
+  }
+}
