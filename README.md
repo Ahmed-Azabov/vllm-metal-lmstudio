@@ -22,7 +22,7 @@ Run Homebrew **[vLLM-Metal](https://github.com/vllm-project/vllm-metal)** (`0.34
 
 ### 2. Install the Adapter
 ```bash
-git clone https://github.com/<your-username>/vllm-metal-lmstudio.git
+git clone https://github.com/Ahmed-Azabov/vllm-metal-lmstudio.git
 cd vllm-metal-lmstudio
 ./install.sh
 ```
